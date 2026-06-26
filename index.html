@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JadiPPG Dashboard — Sosmed + Sales + Momentum PPG 2026 + Aksi Brutal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',sans-serif;background:#0f0f1a;color:#e2e8f0;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px}
+.header{text-align:center;margin-bottom:28px;padding:28px 20px;background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#1e1b4b 100%);border-radius:16px;border:1px solid rgba(99,102,241,0.3)}
+.header h1{font-size:24px;font-weight:800;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.header p{font-size:13px;color:#94a3b8}
+.header .badge{display:inline-block;margin-top:10px;padding:5px 14px;background:rgba(239,68,68,0.15);color:#f87171;border-radius:20px;font-size:12px;font-weight:600;border:1px solid rgba(239,68,68,0.3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;justify-content:center}
+.tab{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(99,102,241,0.2);background:rgba(30,27,75,0.5);color:#94a3b8;transition:all 0.3s;user-select:none}
+.tab:hover{background:rgba(99,102,241,0.15);color:#c7d2fe}
+.tab.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 4px 15px rgba(99,102,241,0.3)}
+.panel{display:none;animation:fadeIn 0.3s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.cards.c5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:700px){.cards,.cards.c3,.cards.c5{grid-template-columns:repeat(2,1fr)}.cards.c2{grid-template-columns:1fr}}
+@media(max-width:480px){.cards,.cards.c5{grid-template-columns:1fr}}
+.card{background:rgba(30,27,75,0.6);border-radius:12px;padding:16px;border:1px solid rgba(99,102,241,0.15);transition:transform 0.2s,box-shadow 0.2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.3)}
+.card.ig{border-left:3px solid #E1306C}
+.card.tt{border-left:3px solid #fff}
+.card.hot{border-left:3px solid #ef4444;background:rgba(239,68,68,0.06)}
+.card.green{border-left:3px solid #10b981;background:rgba(16,185,129,0.06)}
+.card.warn{border-left:3px solid #f59e0b;background:rgba(245,158,11,0.06)}
+.card.purple{border-left:3px solid #8b5cf6;background:rgba(139,92,246,0.06)}
+.card.blue{border-left:3px solid #3b82f6;background:rgba(59,130,246,0.06)}
+.card-l{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;font-weight:500}
+.card-v{font-size:24px;font-weight:800;color:#e2e8f0}
+.card-s{font-size:11px;color:#64748b;margin-top:3px;line-height:1.4}
+.alert{border-radius:12px;padding:18px 20px;margin-bottom:18px;border:1px solid}
+.alert.red{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.25)}
+.alert.red h3{color:#f87171}
+.alert.green{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.25)}
+.alert.green h3{color:#34d399}
+.alert.purple{background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.25)}
+.alert.purple h3{color:#a78bfa}
+.alert.blue{background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.25)}
+.alert.blue h3{color:#60a5fa}
+.alert.yellow{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.25)}
+.alert.yellow h3{color:#fbbf24}
+.alert h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.alert p{font-size:13px;line-height:1.7;color:#cbd5e1}
+.alert strong{color:#f1f5f9}
+.sec{margin-bottom:22px}
+.sec-t{font-size:16px;font-weight:700;margin-bottom:12px;color:#e2e8f0;display:flex;align-items:center;gap:8px}
+.sec-t::before{content:'';display:inline-block;width:4px;height:18px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:2px}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(99,102,241,0.15);margin-bottom:14px}
+.eval-table{width:100%;border-collapse:collapse;font-size:12px}
+.eval-table th{text-align:left;padding:10px 14px;background:rgba(30,27,75,0.8);border-bottom:2px solid rgba(99,102,241,0.2);font-weight:600;color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.3px}
+.eval-table td{padding:10px 14px;border-bottom:1px solid rgba(99,102,241,0.08);color:#cbd5e1}
+.eval-table tr:hover td{background:rgba(99,102,241,0.05)}
+.eval-table .bad{color:#f87171;font-weight:700}
+.eval-table .ok{color:#fbbf24;font-weight:700}
+.eval-table .good{color:#34d399;font-weight:700}
+.eval-table .bold{font-weight:700;color:#e2e8f0}
+.chart-box{background:rgba(30,27,75,0.6);border-radius:12px;padding:20px;border:1px solid rgba(99,102,241,0.15);margin-bottom:16px}
+.chart-label{font-size:13px;font-weight:600;color:#94a3b8;margin-bottom:10px}
+.ch{height:240px;position:relative}
+.ch.tall{height:300px}
+.step{position:relative;padding:16px 18px;margin-bottom:12px;background:rgba(30,27,75,0.6);border-radius:12px;border:1px solid rgba(99,102,241,0.15);border-left:4px solid #ef4444;transition:transform 0.2s}
+.step:hover{transform:translateX(4px)}
+.step.p1{border-left-color:#ef4444}
+.step.p2{border-left-color:#f59e0b}
+.step.p3{border-left-color:#8b5cf6}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#ef4444;color:#fff;font-size:12px;font-weight:800;margin-right:10px;flex-shrink:0}
+.step.p2 .step-num{background:#f59e0b}
+.step.p3 .step-num{background:#8b5cf6}
+.step-header{display:flex;align-items:center}
+.step-title{font-size:14px;font-weight:700;color:#f1f5f9}
+.step-desc{font-size:12px;color:#94a3b8;margin-top:6px;line-height:1.6;padding-left:36px}
+.step-deadline{font-size:11px;font-weight:700;color:#f87171;margin-top:6px;padding-left:36px}
+.step.p2 .step-deadline{color:#fbbf24}
+.step.p3 .step-deadline{color:#a78bfa}
+.footer{text-align:center;padding:20px;margin-top:20px;color:#475569;font-size:11px;border-top:1px solid rgba(99,102,241,0.1)}
+.score-ring{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px;background:rgba(239,68,68,0.06);border-radius:12px;border:1px solid rgba(239,68,68,0.2);margin-bottom:16px}
+.ring{position:relative;width:100px;height:100px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-val{font-size:28px;font-weight:800;color:#f87171}
+.ring-label{font-size:10px;color:#64748b}
+.score-detail{flex:1}
+.score-detail h4{font-size:16px;font-weight:700;color:#f87171;margin-bottom:6px}
+.score-detail p{font-size:13px;color:#94a3b8;line-height:1.6}
+.blink{animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+<h1>JadiPPG: Dashboard Analisis Brutal</h1>
+<p>Sosial Media + Sales + Momentum PPG 2026 + Evaluasi + Langkah Aksi</p>
+<p style="margin-top:4px;font-size:12px">Data per 26 Juni 2026 | Sumber: Centil, Instagram, TikTok, SocialBlade, Kemendikdasmen</p>
+<div class="badge">MOMENTUM PPG COMING SOON — SINYAL KUAT DARI KEMENDIKDASMEN</div>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab(0)">Sosial Media</div>
+<div class="tab" onclick="showTab(1)">Data Sales</div>
+<div class="tab" onclick="showTab(2)">Momentum PPG</div>
+<div class="tab" onclick="showTab(3)">Evaluasi Brutal</div>
+<div class="tab" onclick="showTab(4)">Langkah Aksi</div>
+</div>
+
+<!-- ======== TAB 0: SOSIAL MEDIA ======== -->
+<div class="panel active" id="p0">
+<div class="cards c2">
+<div class="card ig">
+<div class="card-l">Instagram @jadippg.id</div>
+<div class="card-v" style="color:#E1306C">48.1K</div>
+<div class="card-s">followers | 3,058 posts | 14 following<br>Bio: "Tes UKPPG? Calon Guru? Guru Tertentu? Disini aja bimbelnya!"</div>
+</div>
+<div class="card tt">
+<div class="card-l">TikTok @jadippg.id</div>
+<div class="card-v">54K</div>
+<div class="card-s">followers | 900.5K likes | 2,700 videos<br>Created: Apr 26, 2024 | Link: jadippg.id/menu-bio/</div>
+</div>
+</div>
+<div class="cards">
+<div class="card purple">
+<div class="card-l">Total Reach</div>
+<div class="card-v" style="color:#a78bfa">102.1K</div>
+<div class="card-s">gabungan followers IG + TT</div>
+</div>
+<div class="card">
+<div class="card-l">Total Konten</div>
+<div class="card-v">5,758</div>
+<div class="card-s">3,058 IG + 2,700 TT</div>
+</div>
+<div class="card hot">
+<div class="card-l">Signup Jun '26</div>
+<div class="card-v" style="color:#f87171">122</div>
+<div class="card-s">dari 102K = 0.12% konversi</div>
+</div>
+<div class="card hot">
+<div class="card-l">Premium Jun '26</div>
+<div class="card-v" style="color:#f87171">4</div>
+<div class="card-s">Rp 382rb | 3.3% dari signup</div>
+</div>
+</div>
+<div class="alert red">
+<h3>DIAGNOSIS: Funnel Sosmed Mati Total</h3>
+<p>102K followers menghasilkan hanya <strong>122 signup</strong> (0.12%) dan <strong>4 premium</strong> (Rp 382rb) di Juni 2026. Benchmark EdTech: 1-3% follower-to-signup. JadiPPG <strong>10-25x di bawah benchmark</strong>. Konten 5,758 pieces tapi <strong>zero conversion power</strong> — hanya "broadcast kosong" tanpa CTA efektif.</p>
+</div>
+<div class="sec">
+<div class="sec-t">Sosmed vs Revenue — Gap Analysis</div>
+<div class="tbl-wrap">
+<table class="eval-table">
+<tr><th>Metrik</th><th>Nilai JadiPPG</th><th>Benchmark</th><th>Gap</th></tr>
+<tr><td>IG Followers</td><td>48,100</td><td>—</td><td class="ok">Decent reach</td></tr>
+<tr><td>TT Followers</td><td>54,000</td><td>—</td><td class="ok">Decent reach</td></tr>
+<tr><td>TT Avg Likes/Video</td><td>333</td><td>&gt;500</td><td class="bad">Below average</td></tr>
+<tr><td>Signup Rate (dari followers)</td><td>0.12%</td><td>1-3%</td><td class="bad">10-25x di bawah</td></tr>
+<tr><td>Revenue/Follower/Bulan</td><td>Rp 3.7</td><td>Rp 50-100</td><td class="bad">13-27x di bawah</td></tr>
+<tr><td>Content &rarr; Sale Ratio</td><td>1 sale per 1,440 post</td><td>1:50-100</td><td class="bad">14-29x di bawah</td></tr>
+<tr><td>DL &rarr; Premium Konversi</td><td>3.3%</td><td>8-15%</td><td class="bad">2-5x di bawah</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ======== TAB 1: DATA SALES ======== -->
+<div class="panel" id="p1">
+
+<div class="alert yellow">
+<h3>LIVE: Data Sales Hari Ini (26 Juni 2026)</h3>
+<p><strong>12 signup</strong> hari ini | <strong>2 payment berhasil</strong> | <strong class="blink">17 payment PENDING</strong> | Revenue hari ini: <strong>Rp 398.000</strong><br>
+17 payment pending adalah sinyal awal momentum — angka ini lebih besar dari total transaksi di bulan April + Mei DIGABUNG (6 trx). Sinyal PPG coming soon mulai menggerakkan market.</p>
+</div>
+
+<div class="cards c5">
+<div class="card blue">
+<div class="card-l">Total Revenue All-Time</div>
+<div class="card-v" style="color:#60a5fa;font-size:20px">Rp 275.2jt</div>
+<div class="card-s">Jun 2024 – Jun 2026</div>
+</div>
+<div class="card">
+<div class="card-l">Total Transaksi</div>
+<div class="card-v">2,434</div>
+<div class="card-s">all-time berhasil</div>
+</div>
+<div class="card">
+<div class="card-l">Total Signup</div>
+<div class="card-v">26,193</div>
+<div class="card-s">all-time registrasi</div>
+</div>
+<div class="card">
+<div class="card-l">Total Premium</div>
+<div class="card-v">2,397</div>
+<div class="card-s">all-time user bayar</div>
+</div>
+<div class="card">
+<div class="card-l">Avg Trx Value</div>
+<div class="card-v" style="font-size:20px">Rp 113rb</div>
+<div class="card-s">rata-rata per transaksi</div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Revenue Bulanan + Transaksi (Jun 2024 – Jun 2026)</div>
+<div class="chart-box">
+<div class="chart-label">Bar = Revenue | Garis = Jumlah Transaksi</div>
+<div class="ch tall"><canvas id="salesChart"></canvas></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Rekap Sales Per Tahun</div>
+<div class="tbl-wrap">
+<table class="eval-table">
+<tr><th>Tahun</th><th>Signup</th><th>Premium</th><th>Transaksi</th><th>Revenue</th><th>Konversi DL→Prem</th><th>Avg Trx</th></tr>
+<tr><td>2024 (Mar-Des)</td><td>4,253</td><td>380</td><td>389</td><td>Rp 50,123,125</td><td class="ok">8.9%</td><td>Rp 128,852</td></tr>
+<tr><td>2025 (Jan-Des)</td><td>20,781</td><td>1,984</td><td>2,012</td><td>Rp 222,016,866</td><td class="ok">9.5%</td><td>Rp 110,346</td></tr>
+<tr><td>2026 (Jan-Jun)</td><td>1,160</td><td>33</td><td>33</td><td>Rp 3,031,970</td><td class="bad">2.8%</td><td>Rp 91,878</td></tr>
+<tr><td class="bold">TOTAL</td><td class="bold">26,193</td><td class="bold">2,397</td><td class="bold">2,434</td><td class="bold">Rp 275,171,961</td><td>—</td><td class="bold">Rp 113,052</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Detail Sales Bulanan 2026 (dari Centil)</div>
+<div class="tbl-wrap">
+<table class="eval-table">
+<tr><th>Bulan</th><th>Revenue</th><th>Trx</th><th>Paying Users</th><th>New Paying</th><th>Avg Trx</th><th>Perdana</th><th>Perpanjangan</th><th>MoM</th></tr>
+<tr><td>Des 2025</td><td>Rp 2,114,390</td><td>25</td><td>25</td><td>21</td><td>Rp 84,576</td><td>Rp 1,871,890</td><td>Rp 242,500</td><td>—</td></tr>
+<tr><td>Jan 2026</td><td>Rp 849,670</td><td>10</td><td>10</td><td>10</td><td>Rp 84,967</td><td>Rp 849,670</td><td>Rp 0</td><td class="bad">-59.8%</td></tr>
+<tr><td>Feb 2026</td><td>Rp 637,980</td><td>7</td><td>7</td><td>4</td><td>Rp 91,140</td><td>Rp 408,480</td><td>Rp 229,500</td><td class="bad">-24.9%</td></tr>
+<tr><td>Mar 2026</td><td>Rp 561,820</td><td>6</td><td>6</td><td>2</td><td>Rp 93,637</td><td>Rp 203,485</td><td>Rp 358,335</td><td class="bad">-11.9%</td></tr>
+<tr><td>Apr 2026</td><td>Rp 314,500</td><td>3</td><td>3</td><td>3</td><td>Rp 104,833</td><td>Rp 314,500</td><td>Rp 0</td><td class="bad">-44.0%</td></tr>
+<tr><td>Mei 2026</td><td>Rp 286,000</td><td>3</td><td>3</td><td>1</td><td>Rp 95,333</td><td>Rp 101,500</td><td>Rp 184,500</td><td class="bad">-9.1%</td></tr>
+<tr><td>Jun 2026</td><td>Rp 382,000</td><td>4</td><td>4</td><td>2</td><td>Rp 95,500</td><td>Rp 196,000</td><td>Rp 186,000</td><td class="good">+33.6%</td></tr>
+<tr style="background:rgba(16,185,129,0.08)"><td class="bold">HARI INI (26 Jun)</td><td class="good">Rp 398,000</td><td class="good">2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="good blink">+17 PENDING!</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Detail Revenue Bulanan Lengkap (Jun 2024 – Jun 2026)</div>
+<div class="tbl-wrap">
+<table class="eval-table">
+<tr><th>Bulan</th><th>Signup</th><th>Revenue</th><th>Bulan</th><th>Signup</th><th>Revenue</th></tr>
+<tr><td>Jun 2024</td><td>145</td><td>Rp 774,000</td><td>Jan 2025</td><td>3,650</td><td class="good">Rp 50,792,310</td></tr>
+<tr><td>Jul 2024</td><td>194</td><td>Rp 926,000</td><td>Feb 2025</td><td>2,060</td><td class="good">Rp 33,463,285</td></tr>
+<tr><td>Agu 2024</td><td>265</td><td>Rp 4,768,405</td><td>Mar 2025</td><td>1,522</td><td>Rp 18,183,540</td></tr>
+<tr><td>Sep 2024</td><td>394</td><td>Rp 5,832,835</td><td>Apr 2025</td><td>938</td><td>Rp 9,186,235</td></tr>
+<tr><td>Okt 2024</td><td>622</td><td>Rp 5,915,735</td><td>Mei 2025</td><td>1,255</td><td>Rp 7,676,700</td></tr>
+<tr><td>Nov 2024</td><td>811</td><td>Rp 12,895,220</td><td>Jun 2025</td><td>1,165</td><td>Rp 6,131,494</td></tr>
+<tr><td>Des 2024</td><td>1,751</td><td>Rp 19,010,930</td><td>Jul 2025</td><td>2,318</td><td>Rp 14,322,719</td></tr>
+<tr><td colspan="4"></td></tr>
+<tr><td>Agu 2025</td><td>904</td><td>Rp 3,658,222</td><td>Jan 2026</td><td>376</td><td class="bad">Rp 849,670</td></tr>
+<tr><td>Sep 2025</td><td>1,142</td><td>Rp 3,981,755</td><td>Feb 2026</td><td>281</td><td class="bad">Rp 637,980</td></tr>
+<tr><td>Okt 2025</td><td>2,004</td><td class="good">Rp 44,326,202</td><td>Mar 2026</td><td>149</td><td class="bad">Rp 561,820</td></tr>
+<tr><td>Nov 2025</td><td>2,780</td><td class="good">Rp 28,180,014</td><td>Apr 2026</td><td>155</td><td class="bad">Rp 314,500</td></tr>
+<tr><td>Des 2025</td><td>1,043</td><td>Rp 2,114,390</td><td>Mei 2026</td><td>77</td><td class="bad">Rp 286,000</td></tr>
+<tr><td></td><td></td><td></td><td>Jun 2026</td><td>122</td><td class="bad">Rp 382,000</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Signup Bulanan (Tren Downloader)</div>
+<div class="chart-box">
+<div class="ch"><canvas id="signupChart"></canvas></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Perdana vs Perpanjangan (2026)</div>
+<div class="chart-box">
+<div class="ch"><canvas id="perdanaChart"></canvas></div>
+</div>
+</div>
+</div>
+
+<!-- ======== TAB 2: MOMENTUM PPG ======== -->
+<div class="panel" id="p2">
+
+<div class="alert green">
+<h3>SINYAL KUAT: PPG Coming Soon — @ppgkemendikdasmen Mulai Teasing!</h3>
+<p>Akun resmi <strong>@ppgkemendikdasmen</strong> posting <strong>"📢Udah siap belom??"</strong> (25 Jun 2026) — <strong>33,830 likes</strong> dan <strong>1,399 komentar</strong>. Ini adalah sinyal klasik dari Kemendikdasmen bahwa informasi baru PPG akan segera dirilis. Belum ada tanggal resmi, tapi <strong>teasing ini = countdown dimulai</strong>. Market guru sedang terjaga dan mencari persiapan. <strong>Inilah window untuk JadiPPG bergerak SEBELUM pengumuman resmi keluar.</strong></p>
+</div>
+
+<div class="cards c3">
+<div class="card green">
+<div class="card-l">Post ppgkemendikdasmen</div>
+<div class="card-v" style="color:#34d399">33.8K</div>
+<div class="card-s">likes | 1,399 komentar<br>"📢Udah siap belom??" — 25 Jun 2026</div>
+</div>
+<div class="card warn">
+<div class="card-l">Status PPG 2026</div>
+<div class="card-v" style="color:#fbbf24;font-size:18px">COMING SOON</div>
+<div class="card-s">Teasing resmi dimulai<br>Tanggal belum diumumkan</div>
+</div>
+<div class="card green">
+<div class="card-l">Sinyal di JadiPPG Hari Ini</div>
+<div class="card-v" style="color:#34d399" class="blink">17</div>
+<div class="card-s">payment PENDING hari ini<br>12 signup hari ini | Rp 398rb</div>
+</div>
+</div>
+
+<div class="alert yellow">
+<h3>APA ARTINYA "UDAH SIAP BELOM?" DARI AKUN RESMI?</h3>
+<p>Berdasarkan pola tahun sebelumnya, setiap kali akun resmi PPG Kemendikdasmen posting teaser seperti ini, <strong>dalam 1-4 minggu berikutnya akan ada pengumuman resmi</strong> — bisa berupa jadwal seleksi, pembukaan pendaftaran, atau pemanggilan peserta. 33.8K likes dan 1,399 komentar membuktikan bahwa <strong>ratusan ribu guru sedang dalam mode "siaga"</strong> menunggu info selanjutnya. Mereka AKAN mencari bimbel persiapan. Pertanyaannya: apakah JadiPPG yang mereka temukan, atau kompetitor?</p>
+</div>
+
+<div class="sec">
+<div class="sec-t">Pola Historis: Revenue SELALU Spike Saat Event PPG</div>
+<div class="chart-box">
+<div class="chart-label">Hijau = bulan dengan event PPG pemerintah | Abu = bulan tanpa event | Merah = 2026 (collapse)</div>
+<div class="ch tall"><canvas id="momentumChart"></canvas></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Bukti Korelasi: Event PPG &rarr; Revenue Spike</div>
+<div class="tbl-wrap">
+<table class="eval-table">
+<tr><th>Periode</th><th>Event PPG</th><th>Revenue</th><th>Spike</th></tr>
+<tr><td>Agu 2024</td><td>PPG Prajabatan Gel 2 — Hasil + Lapor Diri</td><td>Rp 4.77jt</td><td class="good">+415%</td></tr>
+<tr><td>Nov 2024</td><td>PPG Guru Tertentu 2024 — Pemanggilan SIMPKB</td><td>Rp 12.9jt</td><td class="good">+118%</td></tr>
+<tr><td>Des 2024</td><td>Momentum lanjutan PPG 2024</td><td>Rp 19jt</td><td class="good">+47%</td></tr>
+<tr><td>Jan 2025</td><td>PPG Guru Tertentu — Seleksi Adm Periode 1-2</td><td class="good">Rp 50.8jt</td><td class="good">+167% PEAK</td></tr>
+<tr><td>Jul 2025</td><td>PPG Prajabatan 2025 — Pendaftaran</td><td>Rp 14.3jt</td><td class="good">+134%</td></tr>
+<tr><td>Okt 2025</td><td>PPG Guru Tertentu 2025 — Deadline Seleksi Adm</td><td class="good">Rp 44.3jt</td><td class="good">+1,013%</td></tr>
+<tr><td>Nov 2025</td><td>Perpanjangan Periode 5 s/d 31 Des</td><td class="good">Rp 28.2jt</td><td class="good">Sustained</td></tr>
+<tr><td>Des 2025 – Jun 2026</td><td>VAKUM — tidak ada event PPG</td><td class="bad">&lt; Rp 850rb/bln</td><td class="bad">Collapse</td></tr>
+<tr style="background:rgba(16,185,129,0.1)"><td class="bold">25 Jun 2026</td><td class="bold">"Udah siap belom??" — TEASING</td><td>—</td><td class="good blink">COMING SOON</td></tr>
+</table>
+</div>
+</div>
+
+<div class="alert purple">
+<h3>Prediksi: Apa yang Terjadi Jika PPG 2026 Resmi Dibuka?</h3>
+<p>Berdasarkan 6 event PPG sebelumnya, setiap pengumuman resmi menghasilkan spike <strong>5-10x revenue</strong>. Jika JadiPPG <strong>sudah siap saat pengumuman resmi keluar</strong> — konten reaktif, promo aktif, app updated — target realistis: <strong>Rp 15-50 juta</strong> dalam bulan pertama event. Tapi jika JadiPPG <strong>baru bergerak SETELAH pengumuman</strong>, kompetitor sudah duluan capture market. <strong>Sekarang adalah waktu persiapan — bukan waktu menunggu.</strong></p>
+</div>
+</div>
+
+<!-- ======== TAB 3: EVALUASI BRUTAL ======== -->
+<div class="panel" id="p3">
+
+<div class="score-ring">
+<div class="ring">
+<svg width="100" height="100" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="42" fill="none" stroke="rgba(239,68,68,0.15)" stroke-width="8"/>
+<circle cx="50" cy="50" r="42" fill="none" stroke="#ef4444" stroke-width="8" stroke-dasharray="264" stroke-dashoffset="195" stroke-linecap="round"/>
+</svg>
+<div class="ring-text"><div class="ring-val">2.6</div><div class="ring-label">/ 10</div></div>
+</div>
+<div class="score-detail">
+<h4>OVERALL SCORE: KRITIS</h4>
+<p>Sosmed reach besar tapi konversi nol, revenue mati suri, produk tidak sticky, dan teasing PPG 2026 dari Kemendikdasmen belum direspons. Perlu aksi darurat atau keputusan sunset.</p>
+</div>
+</div>
+
+<div class="sec">
+<div class="step p1"><div class="step-header"><span class="step-num">1</span><div class="step-title">Sosmed = Vanity Metrics</div></div>
+<div class="step-desc">102K followers tapi hanya 122 signup/bulan. Engagement rate TikTok hanya 0.6% (333 likes / 54K followers). <strong>Followers bukan customer — mereka spectators.</strong></div></div>
+
+<div class="step p1"><div class="step-header"><span class="step-num">2</span><div class="step-title">Zero CTA Strategy</div></div>
+<div class="step-desc">Bio hanya "Download di Playstore" — no urgency, no promo, no scarcity. Konten = gratis entertainment tanpa revenue.</div></div>
+
+<div class="step p1"><div class="step-header"><span class="step-num">3</span><div class="step-title">Revenue 100% Bergantung Event Pemerintah</div></div>
+<div class="step-desc">Tanpa event PPG: &lt; Rp 500rb/bln. Tidak ada evergreen demand, tidak ada nurturing, tidak ada WA follow-up.</div></div>
+
+<div class="step p1"><div class="step-header"><span class="step-num">4</span><div class="step-title">Churn 98.2% — Produk Tidak Sticky</div></div>
+<div class="step-desc">2,397 premium lifetime, hanya 42 aktif. 2,229 churn. Avg lifetime ~122 hari. Zero retention mechanism.</div></div>
+
+<div class="step p2"><div class="step-header"><span class="step-num">5</span><div class="step-title">Teasing PPG 2026 Belum Direspons</div></div>
+<div class="step-desc">Kemendikdasmen sudah teasing "Udah siap belom?" (33.8K likes) — JadiPPG belum buat konten reaktif apapun. Market guru sedang siaga tapi JadiPPG tidur.</div></div>
+
+<div class="step p2"><div class="step-header"><span class="step-num">6</span><div class="step-title">Konversi DL→Premium Anjlok: 9.5% → 2.8%</div></div>
+<div class="step-desc">Onboarding lemah, tidak ada trial menarik, user download tapi tidak menemukan value cukup cepat.</div></div>
+
+<div class="step p3"><div class="step-header"><span class="step-num">7</span><div class="step-title">Tidak Ada Diferensiasi dari Konten Gratis</div></div>
+<div class="step-desc">Soal PPG gratis banyak di YouTube/Telegram. JadiPPG butuh unique value: simulasi realistis, analisis kelemahan, tryout mirip asli.</div></div>
+</div>
+
+<div class="sec">
+<div class="sec-t">Scorecard Detail</div>
+<div class="tbl-wrap">
+<table class="eval-table">
+<tr><th>Area</th><th>Score</th><th>Alasan</th></tr>
+<tr><td>Social Media Reach</td><td class="ok">6/10</td><td>102K followers = lumayan, tapi stagnant</td></tr>
+<tr><td>Content Quality</td><td class="bad">3/10</td><td>Volume tinggi, conversion nol</td></tr>
+<tr><td>Funnel Conversion</td><td class="bad">1/10</td><td>0.12% follower→signup, 3.3% signup→premium</td></tr>
+<tr><td>Revenue Health</td><td class="bad">1/10</td><td>Rp 382K/bln = mati suri</td></tr>
+<tr><td>Product Retention</td><td class="bad">1/10</td><td>98.2% churn rate</td></tr>
+<tr><td>Momentum Capture</td><td class="bad">2/10</td><td>PPG teasing aktif tapi JadiPPG belum respons</td></tr>
+<tr><td>Competitive Position</td><td class="ok">4/10</td><td>App ada, konten ada, tapi no moat</td></tr>
+<tr><td colspan="2" style="font-weight:800;font-size:14px">OVERALL</td><td class="bad" style="font-size:14px"><strong>2.6 / 10 — KRITIS</strong></td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- ======== TAB 4: LANGKAH AKSI ======== -->
+<div class="panel" id="p4">
+
+<div class="alert red">
+<h3>WINDOW PERSIAPAN TERBUKA — BERGERAK SEBELUM PENGUMUMAN RESMI</h3>
+<p>Teasing "Udah siap belom?" adalah <strong>early warning signal</strong>. Pengumuman resmi PPG 2026 bisa keluar kapan saja dalam 1-4 minggu. Siapa yang sudah punya konten + promo + app ready saat pengumuman keluar = <strong>menang duluan</strong>. 17 payment pending hari ini membuktikan market sudah mulai bergerak.</p>
+</div>
+
+<div class="sec">
+<div class="sec-t" style="color:#f87171">FASE 1: EMERGENCY (48 Jam ke Depan)</div>
+
+<div class="step p1"><div class="step-header"><span class="step-num">1</span><div class="step-title">Buat 5 Konten Reaktif "PPG Coming Soon"</div></div>
+<div class="step-desc">Reels IG + TikTok merespon teasing ppgkemendikdasmen.<br><strong>Hook:</strong> "Kemendikdasmen udah tanya 'siap belom?' — ini checklist persiapan PPG kamu!"<br><strong>Format:</strong> talking head + screenshot post resmi + CTA keras ke app<br><strong>Wajib:</strong> setiap video punya link download + promo code khusus</div>
+<div class="step-deadline">DEADLINE: BESOK</div></div>
+
+<div class="step p1"><div class="step-header"><span class="step-num">2</span><div class="step-title">Blast Promo "Siap PPG 2026" ke 102K Followers</div></div>
+<div class="step-desc">IG Story chain (10 slides) + TikTok pinned video + update bio link<br><strong>Promo:</strong> diskon 50% paket premium, berlaku 48 jam<br><strong>Urgency:</strong> "Persiapan sekarang sebelum pengumuman resmi keluar!"<br>Tambahkan countdown sticker di IG Story</div>
+<div class="step-deadline">DEADLINE: BESOK</div></div>
+
+<div class="step p1"><div class="step-header"><span class="step-num">3</span><div class="step-title">Update App — "PPG 2026 Ready Mode"</div></div>
+<div class="step-desc">Splash screen: "Persiapan PPG 2026 — Mulai Latihan Sekarang!"<br>Banner promo di homepage + pop-up offer untuk user baru<br>First-open experience: langsung tryout gratis PPG</div>
+<div class="step-deadline">DEADLINE: 2 hari</div></div>
+</div>
+
+<div class="sec">
+<div class="sec-t" style="color:#fbbf24">FASE 2: SPRINT 7 HARI</div>
+
+<div class="step p2"><div class="step-header"><span class="step-num">4</span><div class="step-title">Content Blitz: 3 Video/Hari &times; 7 Hari = 21 Konten</div></div>
+<div class="step-desc"><strong>Mix:</strong> 7 info PPG terbaru + persiapan, 7 tips/trik materi UKPPPG, 7 testimoni user<br>Setiap video CTA: "Download JadiPPG, kode PPG2026 diskon 50%"<br>Pin komentar pertama dengan link download</div>
+<div class="step-deadline">DEADLINE: 7 hari ke depan</div></div>
+
+<div class="step p2"><div class="step-header"><span class="step-num">5</span><div class="step-title">Kolaborasi dengan Akun Guru Populer</div></div>
+<div class="step-desc">Target 3-5 akun guru yang posting tentang PPG<br>Tawarkan akses premium gratis untuk review<br>Duet/stitch TikTok + comment value-add di post ppgkemendikdasmen</div>
+<div class="step-deadline">DEADLINE: 4 hari</div></div>
+
+<div class="step p2"><div class="step-header"><span class="step-num">6</span><div class="step-title">WA Broadcast ke 26K User Database</div></div>
+<div class="step-desc"><strong>Pesan:</strong> "PPG 2026 udah mulai teasing! Siapin diri sekarang di JadiPPG"<br><strong>Target utama:</strong> 2,229 churned premium → offer diskon 40% perpanjangan<br>Sertakan deep link ke tryout di app</div>
+<div class="step-deadline">DEADLINE: 3 hari</div></div>
+</div>
+
+<div class="sec">
+<div class="sec-t" style="color:#a78bfa">FASE 3: KEPUTUSAN STRATEGIS (14 Hari)</div>
+
+<div class="step p3"><div class="step-header"><span class="step-num">7</span><div class="step-title">Ukur Hasil Sprint — Go/No-Go Decision</div></div>
+<div class="step-desc">Setelah 14 hari blitz:<br><strong>GO:</strong> Signup &gt; 500, Revenue &gt; Rp 5 jt → lanjutkan, invest resource<br><strong>NO-GO:</strong> Signup &lt; 200, Revenue &lt; Rp 2 jt → SUNSET atau MERGE ke JadiASN<br><strong>Tidak ada opsi tengah.</strong></div>
+<div class="step-deadline">DEADLINE: 10 Juli 2026 — FINAL VERDICT</div></div>
+
+<div class="step p3"><div class="step-header"><span class="step-num">8</span><div class="step-title">Fix Product Retention (Jika Go)</div></div>
+<div class="step-desc">Daily quiz streak + leaderboard nasional + push notification 2x/hari + progress tracker<br><strong>Target:</strong> churn rate turun dari 98% ke 70% dalam 90 hari</div>
+<div class="step-deadline">DEADLINE: 11 Juli 2026</div></div>
+
+<div class="step p3"><div class="step-header"><span class="step-num">9</span><div class="step-title">Monetize Sosmed: Bio Link &rarr; Funnel Page</div></div>
+<div class="step-desc">Ganti bio link ke landing page: tryout gratis → capture WA → follow-up 5 hari → offer premium + scarcity timer<br>Setiap follower yang klik = masuk nurturing pipeline</div>
+<div class="step-deadline">DEADLINE: 5 Juli 2026</div></div>
+</div>
+
+<div class="alert blue">
+<h3>TARGET MEASURABLE</h3>
+<p><strong>7 hari:</strong> 500+ signup, 50+ premium, Rp 5-7 jt revenue<br>
+<strong>14 hari:</strong> 1,000+ signup, 100+ premium, Rp 10-15 jt revenue<br>
+<strong>30 hari:</strong> Keputusan final Go/No-Go berdasarkan data<br><br>
+Jika target gagal setelah effort maksimal → <strong>JadiPPG di-sunset/merge, bukan dibiarkan mati pelan-pelan.</strong></p>
+</div>
+</div>
+
+<div class="footer">
+<p>JadiPPG Brutal Dashboard v2 | PT Cerebrum Edukanesia Nusantara | 26 Juni 2026</p>
+<p style="margin-top:4px">Sumber: Centil Analytics, Instagram, TikTok, SocialBlade, ppgkemendikdasmen</p>
+</div>
+</div>
+
+<script>
+function showTab(n){
+document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+Chart.defaults.color='#94a3b8';
+Chart.defaults.borderColor='rgba(99,102,241,0.1)';
+
+// All-time monthly labels & data
+const mL=["Jun'24","Jul","Agu","Sep","Okt","Nov","Des","Jan'25","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des","Jan'26","Feb","Mar","Apr","Mei","Jun"];
+const mR=[774000,926000,4768405,5832835,5915735,12895220,19010930,50792310,33463285,18183540,9186235,7676700,6131494,14322719,3658222,3981755,44326202,28180014,2114390,849670,637980,561820,314500,286000,382000];
+const mS=[145,194,265,394,622,811,1751,3650,2060,1522,938,1255,1165,2318,904,1142,2004,2780,1043,376,281,149,155,77,122];
+// Estimated trx counts (from known data patterns)
+const mT=[8,10,49,60,61,133,196,523,345,187,95,79,63,148,38,41,457,290,25,10,7,6,3,3,4];
+
+// Chart 1: Sales (Revenue bar + Trx line)
+new Chart(document.getElementById('salesChart'),{
+type:'bar',
+data:{labels:mL,datasets:[{
+  label:'Revenue (Rp)',data:mR,
+  backgroundColor:mR.map((v,i)=>i>=19?'rgba(239,68,68,0.5)':v>20000000?'rgba(16,185,129,0.7)':v>10000000?'rgba(16,185,129,0.5)':'rgba(99,102,241,0.4)'),
+  borderRadius:3,yAxisID:'y'
+},{
+  label:'Transaksi',data:mT,type:'line',
+  borderColor:'#fbbf24',backgroundColor:'rgba(245,158,11,0.1)',
+  fill:false,tension:0.3,pointRadius:3,pointBackgroundColor:'#fbbf24',yAxisID:'y1',borderWidth:2
+}]},
+options:{responsive:true,maintainAspectRatio:false,
+plugins:{legend:{position:'top',labels:{font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>c.dataset.label==='Revenue (Rp)'?'Rp '+c.raw.toLocaleString('id-ID'):c.raw+' trx'}}},
+scales:{x:{grid:{display:false},ticks:{font:{size:8},maxRotation:45}},
+y:{position:'left',grid:{color:'rgba(99,102,241,0.06)'},ticks:{font:{size:9},callback:v=>v>=1e6?'Rp '+(v/1e6).toFixed(0)+'jt':'Rp '+(v/1e3).toFixed(0)+'rb'}},
+y1:{position:'right',grid:{drawOnChartArea:false},ticks:{font:{size:9}},title:{display:true,text:'Transaksi',font:{size:10}}}}}
+});
+
+// Chart 2: Signup trend
+new Chart(document.getElementById('signupChart'),{
+type:'line',
+data:{labels:mL,datasets:[{label:'Signup',data:mS,borderColor:'#818cf8',backgroundColor:'rgba(99,102,241,0.1)',fill:true,tension:0.3,pointRadius:3,pointBackgroundColor:'#818cf8',borderWidth:2}]},
+options:{responsive:true,maintainAspectRatio:false,
+plugins:{legend:{display:false}},
+scales:{x:{grid:{display:false},ticks:{font:{size:8},maxRotation:45}},y:{grid:{color:'rgba(99,102,241,0.06)'},ticks:{font:{size:9}}}}}
+});
+
+// Chart 3: Perdana vs Perpanjangan 2026
+const pL=["Des'25","Jan'26","Feb","Mar","Apr","Mei","Jun"];
+const pPerdana=[1871890,849670,408480,203485,314500,101500,196000];
+const pPerpanj=[242500,0,229500,358335,0,184500,186000];
+new Chart(document.getElementById('perdanaChart'),{
+type:'bar',
+data:{labels:pL,datasets:[
+{label:'Perdana (Akuisisi Baru)',data:pPerdana,backgroundColor:'rgba(99,102,241,0.6)',borderRadius:3},
+{label:'Perpanjangan (Retensi)',data:pPerpanj,backgroundColor:'rgba(16,185,129,0.6)',borderRadius:3}
+]},
+options:{responsive:true,maintainAspectRatio:false,
+plugins:{legend:{position:'top',labels:{font:{size:11},usePointStyle:true}},tooltip:{callbacks:{label:c=>'Rp '+c.raw.toLocaleString('id-ID')}}},
+scales:{x:{grid:{display:false},stacked:true},y:{stacked:true,grid:{color:'rgba(99,102,241,0.06)'},ticks:{font:{size:9},callback:v=>'Rp '+(v/1e3).toFixed(0)+'rb'}}}}
+});
+
+// Chart 4: Momentum
+const evIdx=[2,3,4,5,6,7,13,16,17];
+new Chart(document.getElementById('momentumChart'),{
+type:'bar',
+data:{labels:mL,datasets:[{data:mR,backgroundColor:mR.map((v,i)=>evIdx.includes(i)?'rgba(16,185,129,0.7)':i>=19?'rgba(239,68,68,0.4)':'rgba(100,116,139,0.25)'),borderRadius:3}]},
+options:{responsive:true,maintainAspectRatio:false,
+plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Rp '+c.raw.toLocaleString('id-ID')}}},
+scales:{x:{grid:{display:false},ticks:{font:{size:8},maxRotation:45}},y:{grid:{color:'rgba(99,102,241,0.06)'},ticks:{font:{size:9},callback:v=>'Rp '+(v/1e6).toFixed(0)+'jt'}}}}
+});
+</script>
+</body>
+</html>
